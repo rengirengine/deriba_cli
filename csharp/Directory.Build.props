@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- NuGet searches for known vulnerabilities, which requires a network connection. -->
+    <WarningsNotAsErrors>NU1900;NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- All texts are in English, and the daemon does not need the ICU library of the system. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- make passes the version that it also stamps the worker with. -->
+    <DeribaVersion Condition="'$(DeribaVersion)' == ''">0.9.0-dev</DeribaVersion>
+    <InformationalVersion>$(DeribaVersion)</InformationalVersion>
+    <!-- Otherwise, the environment variable VERSION of make and Docker would set this property, which does not accept
+         versions such as v1.0.0. -->
+    <Version>0.9.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>macos</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>linux</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

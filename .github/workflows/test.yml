@@ -1,0 +1,74 @@
+# wiki/developers/contributing.md explains which tests run on which platform.
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # release.yml calls this workflow before it builds the archives.
+  workflow_call:
+  workflow_dispatch:
+
+# A new push to a pull request cancels the run of the previous push.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: linux/${{ matrix.architecture }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { architecture: amd64, runner: ubuntu-24.04 }
+          - { architecture: arm64, runner: ubuntu-24.04-arm }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/tools
+      - run: sudo sysctl -w net.ipv4.ping_group_range='0 2147483647'
+      - run: make test-go test-csharp
+      # Tracing the route to a target requires a raw socket (wiki/install.md).
+      - run: make build && sudo setcap cap_net_raw+ep bin/deriba
+      - run: bash tests/e2e/run.sh bin/deriba
+
+  # The results of these checks do not depend on the platform.
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/tools
+      - run: sudo sh ci/install-golangci-lint.sh
+      - run: make lint
+      - run: sudo sysctl -w net.ipv4.ping_group_range='0 2147483647'
+      - run: make test-race
+      - run: make fuzz FUZZTIME=5s
+      - run: make cross
+
+  # GitHub charges ten times as much for a minute on macOS as for a minute on Linux.
+  macos:
+    name: darwin/arm64
+    if: github.event_name != 'pull_request'
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/tools
+      # On macOS, this script also checks the Swift programs.
+      - run: bash tests/lint.sh
+      - run: make test-go test-csharp
+      - run: make e2e
+      - run: sh contrib/macos/notifier/menu-test.sh
+      - run: sh contrib/macos/appstore/embed-test.sh

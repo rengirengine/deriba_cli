@@ -1,0 +1,20 @@
+{
+  "name": "deriba",
+  "interface": {
+    "displayName": "Deriba"
+  },
+  "plugins": [
+    {
+      "name": "deriba",
+      "source": {
+        "source": "local",
+        "path": "./plugins/deriba"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <MSTest>
+    <!-- A test that blocks fails after 60 seconds, so that it cannot block the whole run. -->
+    <TestTimeout>60000</TestTimeout>
+  </MSTest>
+</RunSettings>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  This is the login agent of the App Store app. embed.sh copies it to
+  Contents/Library/LaunchAgents/AGENT_LABEL.plist in the app bundle. The app
+  registers the agent with SMAppService.agent(plistName:). Then launchd
+  starts the agent at login.
+
+  embed.sh replaces AGENT_LABEL, APP_GROUP and APP_IDENTIFIER. It removes
+  DERIBA_APP_GROUP when APP_GROUP is not set.
+
+  BundleProgram is relative to the app bundle. launchd does not expand
+  variables such as $HOME in this file. Therefore, the agent receives the
+  name of its app group alone. deriba computes the path of the group's
+  container from it.
+
+  The ProcessType is Standard, the type of a job that does not name one.
+  macOS runs a Background job at its lowest priority and throttles the
+  network traffic of its new sockets (see setpriority(2)). Both would add
+  time to the round trips that the daemon measures while the Mac is busy.
+
+  ExitTimeOut replaces the default of 5 seconds, because the daemon can
+  need more time to record its stop.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>AGENT_LABEL</string>
+  <key>BundleProgram</key>
+  <string>Contents/Helpers/DeribaAgent.app/Contents/MacOS/deriba-agent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>deriba-agent</string>
+    <string>start</string>
+    <string>--foreground</string>
+    <string>--daemon-log</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>DERIBA_APP_GROUP</key>
+    <string>APP_GROUP</string>
+  </dict>
+  <key>AssociatedBundleIdentifiers</key>
+  <array>
+    <string>APP_IDENTIFIER</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ExitTimeOut</key>
+  <integer>20</integer>
+  <key>ProcessType</key>
+  <string>Standard</string>
+</dict>
+</plist>

@@ -1,0 +1,14 @@
+{
+  "name": "deriba",
+  "description": "Deriba measures your internet connection and finds the cause of problems",
+  "owner": {
+    "name": "Deriba"
+  },
+  "plugins": [
+    {
+      "name": "deriba",
+      "source": "./plugins/deriba",
+      "description": "Ask why your internet connection was slow or interrupted, and create a report for your internet provider"
+    }
+  ]
+}

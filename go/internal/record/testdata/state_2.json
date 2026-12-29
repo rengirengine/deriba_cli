@@ -1,0 +1,182 @@
+{
+	"targets": [
+		{
+			"identifier": "a",
+			"router_count": 1,
+			"destination_hop": 2,
+			"settling_since": "0001-01-01T00:00:00Z",
+			"held": [
+				{
+					"target_identifier": "a",
+					"hop_number": 0,
+					"position": 0,
+					"sent_at": "2026-01-05T08:00:04Z",
+					"interval_nanoseconds": 1000000000,
+					"outcome": "lost",
+					"reason": "no_answer",
+					"round_trip_time_nanoseconds": 0,
+					"address": "address of a",
+					"message": ""
+				},
+				{
+					"target_identifier": "a",
+					"hop_number": 0,
+					"position": 0,
+					"sent_at": "2026-01-05T08:00:05Z",
+					"interval_nanoseconds": 1000000000,
+					"outcome": "lost",
+					"reason": "no_answer",
+					"round_trip_time_nanoseconds": 0,
+					"address": "address of a",
+					"message": ""
+				},
+				{
+					"target_identifier": "a",
+					"hop_number": 0,
+					"position": 0,
+					"sent_at": "2026-01-05T08:00:06Z",
+					"interval_nanoseconds": 1000000000,
+					"outcome": "lost",
+					"reason": "no_answer",
+					"round_trip_time_nanoseconds": 0,
+					"address": "address of a",
+					"message": ""
+				}
+			],
+			"is_silent": false,
+			"silence": {
+				"started_at": "2026-01-05T08:00:04Z",
+				"ended_at": "0001-01-01T00:00:00Z",
+				"lost_pings": 3,
+				"failures": {
+					"counts": {
+						"no_answer": 3
+					},
+					"messages": {}
+				},
+				"address": "address of a",
+				"network": {
+					"ipv4": "IPv4 through en0",
+					"ipv6": ""
+				},
+				"follows_network_loss": false,
+				"is_recorded": false
+			},
+			"lost_network": false,
+			"earlier_silences": null,
+			"blocked_since": "2026-01-05T08:00:07Z"
+		}
+	],
+	"waiting": [
+		{
+			"at": "2026-01-05T08:00:08Z",
+			"network_change": {
+				"at": "2026-01-05T08:00:08Z",
+				"network": {
+					"ipv4": "",
+					"ipv6": ""
+				}
+			}
+		},
+		{
+			"at": "2026-01-05T08:00:09Z",
+			"ping": {
+				"target_identifier": "a",
+				"hop_number": 0,
+				"position": 0,
+				"sent_at": "2026-01-05T08:00:09Z",
+				"interval_nanoseconds": 1000000000,
+				"outcome": "not_sent",
+				"reason": "no_route",
+				"round_trip_time_nanoseconds": 0,
+				"address": "address of a",
+				"message": ""
+			}
+		}
+	],
+	"now": "2026-01-05T08:00:08Z",
+	"minutes": [
+		{
+			"started_at": "2026-01-05T08:00:00Z",
+			"targets": {
+				"a": {
+					"direct": {
+						"sent": 4,
+						"lost": 0,
+						"not_sent": 0,
+						"measured_nanoseconds": 4000000000,
+						"lost_nanoseconds": 0,
+						"round_trip_times_nanoseconds": [
+							10000000,
+							10000000,
+							10000000,
+							10000000
+						],
+						"failures": {
+							"counts": null,
+							"messages": null
+						},
+						"blocked": {
+							"counts": {
+								"blocked": 1
+							},
+							"messages": {
+								"blocked": "not permitted"
+							}
+						},
+						"latest_address": "address of a",
+						"answers_from": {
+							"address of a": 4
+						}
+					},
+					"routers": {
+						"1": {
+							"sent": 4,
+							"lost": 2,
+							"not_sent": 0,
+							"measured_nanoseconds": 4000000000,
+							"lost_nanoseconds": 2000000000,
+							"round_trip_times_nanoseconds": [
+								10000000,
+								10000000
+							],
+							"failures": {
+								"counts": {
+									"no_answer": 2
+								},
+								"messages": {}
+							},
+							"blocked": {
+								"counts": null,
+								"messages": null
+							},
+							"latest_address": "address of a/1",
+							"answers_from": {
+								"address of a/1": 2
+							}
+						}
+					},
+					"router_count": 1,
+					"destination_hop": 2
+				}
+			},
+			"link": {
+				"interface_name": "en0",
+				"tunnel_interface_names": [],
+				"received_bits_per_second": 1000,
+				"sent_bits_per_second": 500,
+				"wifi": null
+			}
+		}
+	],
+	"pause": null,
+	"network": {
+		"ipv4": "IPv4 through en0",
+		"ipv6": ""
+	},
+	"knows_network": true,
+	"connected_network": {
+		"ipv4": "IPv4 through en0",
+		"ipv6": ""
+	}
+}

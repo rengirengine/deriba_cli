@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  These are example entitlements of the App Store app itself. The Xcode
+  project of the app signs the app with its own copy of this file.
+
+  The app needs the app group of the agent to reach the socket of the
+  daemon. The network entitlements apply to the commands that the app runs
+  with deriba in Contents/Helpers of the agent bundle, such as deriba ping.
+  These commands inherit the sandbox of the app.
+
+  The app writes exports to the file that the user selects in a save
+  panel. It needs files.user-selected.read-write to show this panel and to
+  write the file.
+-->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+  <key>com.apple.security.network.client</key>
+  <true/>
+  <key>com.apple.security.network.server</key>
+  <true/>
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+  <key>com.apple.security.application-groups</key>
+  <array>
+    <string>APP_GROUP</string>
+  </array>
+</dict>
+</plist>

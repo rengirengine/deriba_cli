@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Deribad.csproj" />
+  <Project Path="tests/Deribad.Tests.csproj" />
+  <Project Path="tests/InventedWorker/InventedWorker.csproj" />
+</Solution>

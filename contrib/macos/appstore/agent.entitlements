@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  These are the entitlements of DeribaAgent.app, the login agent of
+  the App Store app. launchd starts the agent. Therefore, the agent needs a
+  sandbox of its own. It cannot inherit one.
+
+  The ICMP probes send their echo requests through ICMP sockets. These
+  sockets require both network entitlements inside the App Sandbox. The
+  daemon and the worker inherit the sandbox of the agent, with these
+  entitlements.
+
+  embed.sh replaces APP_GROUP with the app group that the app and the agent
+  share, such as TEAMID.deriba. Keep this identifier short, because it is
+  part of the path of the daemon's socket (see wiki/developers/app-store.md). embed.sh
+  removes the key when APP_GROUP is not set.
+-->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+  <key>com.apple.security.network.client</key>
+  <true/>
+  <key>com.apple.security.network.server</key>
+  <true/>
+  <key>com.apple.security.application-groups</key>
+  <array>
+    <string>APP_GROUP</string>
+  </array>
+</dict>
+</plist>

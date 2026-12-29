@@ -1,0 +1,7 @@
+#!/bin/sh
+# macOS runs this script as root after it has copied the programs. If the recorder does not start, the
+# installation fails, so that the management tool reports the Mac.
+set -eu
+mkdir -p /usr/local/bin
+ln -sfn /opt/deriba/bin/deriba /usr/local/bin/deriba
+/opt/deriba/bin/deriba service install --system

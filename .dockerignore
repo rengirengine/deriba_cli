@@ -1,0 +1,8 @@
+.git
+**/.DS_Store
+bin
+lib
+dist
+csharp/build
+csharp/**/bin
+csharp/**/obj

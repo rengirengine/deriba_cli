@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  This is the Info.plist of DeribaAgent.app, the bundle of the login
+  agent inside the App Store app. The App Sandbox names the container of a
+  program after the bundle identifier in its signature. Programs without a
+  bundle do not have this identifier, unless their linker embeds an
+  Info.plist. Therefore, the agent needs a bundle.
+
+  embed.sh sets the identifier to that of the app followed by .agent. It
+  replaces the versions and the minimum macOS version with those of the
+  app. The agent keeps the minimum of this template when neither the app
+  nor Xcode declares one. embed.sh also copies
+  NSLocalNetworkUsageDescription from the app. The agent does not show
+  windows. Therefore, LSBackgroundOnly is set.
+-->
+<plist version="1.0">
+<dict>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Deriba measures how quickly your router and the other devices that you select in your local network respond. With these measurements, Deriba determines whether a problem is in your network or at your internet provider.</string>
+  <key>CFBundleIdentifier</key>
+  <string>AGENT_IDENTIFIER</string>
+  <key>CFBundleName</key>
+  <string>DeribaAgent</string>
+  <key>CFBundleExecutable</key>
+  <string>deriba-agent</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>1.0</string>
+  <key>CFBundleVersion</key>
+  <string>1</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>13.0</string>
+  <key>LSBackgroundOnly</key>
+  <true/>
+</dict>
+</plist>

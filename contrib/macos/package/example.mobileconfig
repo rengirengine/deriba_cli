@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  This example contains the settings of a company (see wiki/company.md). Upload the file together
+  with the package to your device management, such as Jamf, Intune, Iru, Mosyle or Fleet. Employees
+  cannot change the settings.
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+  <key>PayloadScope</key>
+  <string>System</string>
+  <key>PayloadIdentifier</key>
+  <string>org.deriba.company</string>
+  <key>PayloadUUID</key>
+  <string>5B0E9C2E-6E0B-4B7E-9A43-0E6B7C1E7A01</string>
+  <key>PayloadDisplayName</key>
+  <string>Deriba</string>
+  <key>PayloadContent</key>
+  <array>
+    <!-- The link connects the Mac to your company. The other settings determine which repairs
+         Deriba may make automatically, and which repairs you prohibit. -->
+    <dict>
+      <key>PayloadType</key>
+      <string>org.deriba</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadIdentifier</key>
+      <string>org.deriba.company.settings</string>
+      <key>PayloadUUID</key>
+      <string>5B0E9C2E-6E0B-4B7E-9A43-0E6B7C1E7A02</string>
+      <key>CompanyLink</key>
+      <string>https://deriba.example/join/YOUR-CODE</string>
+      <key>RepairLevel</key>
+      <string>alone</string>
+      <key>RepairsNever</key>
+      <array>
+        <string>disconnect_vpn</string>
+      </array>
+      <!-- With the value "look", administrators can send tasks to Claude Code and Codex on the Mac,
+           which can then read files and propose changes. -->
+      <key>AgentTasks</key>
+      <string>never</string>
+    </dict>
+    <!-- With these settings, macOS shows the notifications of Deriba without asking the employee for
+         permission. -->
+    <dict>
+      <key>PayloadType</key>
+      <string>com.apple.notificationsettings</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadIdentifier</key>
+      <string>org.deriba.company.notifications</string>
+      <key>PayloadUUID</key>
+      <string>5B0E9C2E-6E0B-4B7E-9A43-0E6B7C1E7A03</string>
+      <key>NotificationSettings</key>
+      <array>
+        <dict>
+          <key>BundleIdentifier</key>
+          <string>org.deriba.notifier</string>
+          <key>NotificationsEnabled</key>
+          <true/>
+          <key>AlertType</key>
+          <integer>1</integer>
+        </dict>
+      </array>
+    </dict>
+    <!-- With this rule, macOS does not inform the employee about the new background programs. -->
+    <dict>
+      <key>PayloadType</key>
+      <string>com.apple.servicemanagement</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadIdentifier</key>
+      <string>org.deriba.company.background</string>
+      <key>PayloadUUID</key>
+      <string>5B0E9C2E-6E0B-4B7E-9A43-0E6B7C1E7A04</string>
+      <key>Rules</key>
+      <array>
+        <dict>
+          <key>RuleType</key>
+          <string>LabelPrefix</string>
+          <key>RuleValue</key>
+          <string>org.deriba.</string>
+        </dict>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

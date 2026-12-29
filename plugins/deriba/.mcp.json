@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "deriba": {
+      "command": "deriba",
+      "args": ["mcp"]
+    }
+  }
+}

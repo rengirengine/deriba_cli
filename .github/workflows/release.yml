@@ -1,0 +1,123 @@
+# Pushing a version tag such as v1.0.0 runs the tests, builds the archives and creates a draft release. The
+# draft is tested and published manually (wiki/developers/release.md).
+name: release
+
+on:
+  push:
+    tags: ['v[0-9]*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  linux:
+    name: archive linux/${{ matrix.architecture }}
+    needs: test
+    runs-on: ${{ matrix.runner }}
+    # The programs in the archive require the glibc version of the build system or a newer one. Debian 11 has
+    # glibc 2.31, which is older than that of all supported systems.
+    container:
+      image: debian:bullseye-slim
+      # Runs an init process that reaps zombie processes. Without it, deriba stop would wait for a daemon that
+      # has already exited.
+      options: --init
+    timeout-minutes: 30
+    env:
+      # The .NET SDK otherwise requires the ICU library.
+      DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
+    strategy:
+      matrix:
+        include:
+          - { architecture: amd64, runner: ubuntu-24.04 }
+          - { architecture: arm64, runner: ubuntu-24.04-arm }
+    steps:
+      # The mirrors of Debian 11 have been incomplete since its support ended in August 2026. The image also
+      # lists a snapshot of the archive from its build date, which contains all packages.
+      - name: Install the build tools
+        run: |
+          sed -i -e 's|^deb |# deb |' -e 's|^# deb http://snapshot|deb http://snapshot|' /etc/apt/sources.list
+          apt-get -o Acquire::Check-Valid-Until=false update
+          apt-get install -y --no-install-recommends make ca-certificates curl clang zlib1g-dev
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: VERSION="${GITHUB_REF_NAME#v}" sh ci/archive.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-${{ matrix.architecture }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  macos:
+    name: archive darwin/arm64
+    needs: test
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      # The build of the archive fails if a program requires a newer macOS.
+      MACOS_MINIMUM: '13.0'
+      # Without both variables, the program does not check licenses (wiki/developers/release.md). The Linux
+      # archives are built without them, because Deriba is free on Linux.
+      DERIBA_LICENSE_PUBLIC_KEY: ${{ vars.DERIBA_LICENSE_PUBLIC_KEY }}
+      DERIBA_WEBSITE: ${{ vars.DERIBA_WEBSITE }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/tools
+      - name: Prepare the signatures and the notarization
+        env:
+          CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_P12_BASE64 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          INSTALLER_IDENTITY: ${{ secrets.APPLE_INSTALLER_IDENTITY }}
+          NOTARY_KEY_P8_BASE64: ${{ secrets.APPLE_NOTARY_KEY_P8_BASE64 }}
+          NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
+        run: sh ci/macos-signing.sh
+      - run: VERSION="${GITHUB_REF_NAME#v}" sh ci/archive.sh
+      - name: Make the package for companies
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          archive=dist/deriba-$version-darwin-arm64
+          sh contrib/macos/package/test.sh "$archive"
+          sh contrib/macos/package/build.sh "$archive" "dist/Deriba-$version.pkg"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: |
+            dist/*.tar.gz
+            dist/*.pkg
+          if-no-files-found: error
+          retention-days: 1
+
+  draft:
+    needs: [linux, macos]
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Make the draft of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PRERELEASE: ${{ contains(github.ref_name, '-') }}
+        run: |
+          cd dist
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --prerelease="$PRERELEASE" --generate-notes ./*

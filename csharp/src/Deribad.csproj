@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>deribad</AssemblyName>
+    <RootNamespace>Deribad</RootNamespace>
+    <!-- The daemon is one executable without a separate runtime. It starts in a few milliseconds. -->
+    <PublishAot>true</PublishAot>
+    <StripSymbols>true</StripSymbols>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <!-- The daemon mostly waits, so it needs neither one heap for each processor core nor a thread for the
+         collection of garbage in the background. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Deribad.Tests" />
+    <DirectPInvoke Include="libc" />
+  </ItemGroup>
+  <!-- The executable contains .NET and ASP.NET Core. Their licenses require these texts in all copies. -->
+  <Target Name="CopyLicenses" AfterTargets="Publish">
+    <ItemGroup>
+      <LicenseText Include="%(ResolvedRuntimePack.PackageDirectory)/LICENSE.*;%(ResolvedRuntimePack.PackageDirectory)/THIRD-PARTY-NOTICES.*"
+                   PackName="%(ResolvedRuntimePack.NuGetPackageId)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(LicenseText)" DestinationFolder="$(PublishDir)../licenses/%(LicenseText.PackName)" />
+  </Target>
+</Project>

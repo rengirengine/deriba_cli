@@ -1,0 +1,9 @@
+{
+  "name": "deriba",
+  "displayName": "Deriba",
+  "version": "1.0.0",
+  "description": "Ask why your internet connection was slow or interrupted, and create a report for your internet provider",
+  "author": {
+    "name": "Deriba"
+  }
+}

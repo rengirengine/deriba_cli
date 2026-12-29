@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Deribad.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <RunSettingsFilePath>$(MSBuildThisFileDirectory)test.runsettings</RunSettingsFilePath>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The invented worker is a program of its own. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);InventedWorker/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.5.3" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../src/Deribad.csproj" />
+    <ProjectReference Include="InventedWorker/InventedWorker.csproj" />
+  </ItemGroup>
+</Project>

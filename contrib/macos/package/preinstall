@@ -1,0 +1,7 @@
+#!/bin/sh
+# macOS runs this script as root before it copies the programs. An update must also remove the files that the
+# new version no longer contains.
+set -u
+/bin/launchctl bootout system/org.deriba.recorder 2>/dev/null
+rm -rf /opt/deriba/bin /opt/deriba/lib /opt/deriba/share
+exit 0

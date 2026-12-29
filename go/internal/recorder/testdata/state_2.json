@@ -1,0 +1,289 @@
+{
+  "state_version": 2,
+  "builder_version": 2,
+  "state": {
+    "builder": {
+      "targets": [
+        {
+          "identifier": "Office",
+          "router_count": 1,
+          "destination_hop": 2,
+          "settling_since": "0001-01-01T00:00:00Z",
+          "held": [
+            {
+              "target_identifier": "Office",
+              "hop_number": 0,
+              "position": 0,
+              "sent_at": "2026-03-02T07:59:00Z",
+              "interval_nanoseconds": 5000000000,
+              "outcome": "lost",
+              "reason": "no_answer",
+              "round_trip_time_nanoseconds": 0,
+              "address": "192.0.2.7",
+              "message": ""
+            },
+            {
+              "target_identifier": "Office",
+              "hop_number": 0,
+              "position": 0,
+              "sent_at": "2026-03-02T07:59:05Z",
+              "interval_nanoseconds": 5000000000,
+              "outcome": "lost",
+              "reason": "no_answer",
+              "round_trip_time_nanoseconds": 0,
+              "address": "192.0.2.7",
+              "message": ""
+            },
+            {
+              "target_identifier": "Office",
+              "hop_number": 0,
+              "position": 0,
+              "sent_at": "2026-03-02T07:59:10Z",
+              "interval_nanoseconds": 5000000000,
+              "outcome": "lost",
+              "reason": "no_answer",
+              "round_trip_time_nanoseconds": 0,
+              "address": "192.0.2.7",
+              "message": ""
+            },
+            {
+              "target_identifier": "Office",
+              "hop_number": 0,
+              "position": 0,
+              "sent_at": "2026-03-02T07:59:15Z",
+              "interval_nanoseconds": 5000000000,
+              "outcome": "lost",
+              "reason": "no_answer",
+              "round_trip_time_nanoseconds": 0,
+              "address": "192.0.2.7",
+              "message": ""
+            },
+            {
+              "target_identifier": "Office",
+              "hop_number": 0,
+              "position": 0,
+              "sent_at": "2026-03-02T07:59:20Z",
+              "interval_nanoseconds": 5000000000,
+              "outcome": "lost",
+              "reason": "no_answer",
+              "round_trip_time_nanoseconds": 0,
+              "address": "192.0.2.7",
+              "message": ""
+            },
+            {
+              "target_identifier": "Office",
+              "hop_number": 0,
+              "position": 0,
+              "sent_at": "2026-03-02T07:59:25Z",
+              "interval_nanoseconds": 5000000000,
+              "outcome": "lost",
+              "reason": "no_answer",
+              "round_trip_time_nanoseconds": 0,
+              "address": "192.0.2.7",
+              "message": ""
+            }
+          ],
+          "is_silent": false,
+          "silence": {
+            "started_at": "2026-03-02T07:59:00Z",
+            "ended_at": "0001-01-01T00:00:00Z",
+            "lost_pings": 6,
+            "failures": {
+              "counts": {
+                "no_answer": 6
+              },
+              "messages": {}
+            },
+            "address": "192.0.2.7",
+            "network": {
+              "ipv4": "IPv4 through en0",
+              "ipv6": ""
+            },
+            "follows_network_loss": false,
+            "is_recorded": false
+          },
+          "lost_network": false,
+          "earlier_silences": null,
+          "blocked_since": "0001-01-01T00:00:00Z"
+        },
+        {
+          "identifier": "Site",
+          "router_count": 0,
+          "destination_hop": 0,
+          "settling_since": "0001-01-01T00:00:00Z",
+          "held": null,
+          "is_silent": false,
+          "silence": null,
+          "lost_network": false,
+          "earlier_silences": null,
+          "blocked_since": "0001-01-01T00:00:00Z"
+        }
+      ],
+      "waiting": [],
+      "now": "2026-03-02T07:59:26Z",
+      "minutes": [
+        {
+          "started_at": "2026-03-02T07:59:00Z",
+          "targets": {
+            "Office": {
+              "direct": {
+                "sent": 0,
+                "lost": 0,
+                "not_sent": 0,
+                "measured_nanoseconds": 0,
+                "lost_nanoseconds": 0,
+                "round_trip_times_nanoseconds": null,
+                "failures": {
+                  "counts": null,
+                  "messages": null
+                },
+                "blocked": {
+                  "counts": null,
+                  "messages": null
+                },
+                "latest_address": "",
+                "answers_from": null
+              },
+              "routers": {
+                "1": {
+                  "sent": 1,
+                  "lost": 0,
+                  "not_sent": 0,
+                  "measured_nanoseconds": 5000000000,
+                  "lost_nanoseconds": 0,
+                  "round_trip_times_nanoseconds": [
+                    16000000
+                  ],
+                  "failures": {
+                    "counts": null,
+                    "messages": null
+                  },
+                  "blocked": {
+                    "counts": null,
+                    "messages": null
+                  },
+                  "latest_address": "192.168.1.1",
+                  "answers_from": {
+                    "192.168.1.1": 1
+                  }
+                }
+              },
+              "router_count": 1,
+              "destination_hop": 2
+            },
+            "Site": {
+              "direct": {
+                "sent": 6,
+                "lost": 0,
+                "not_sent": 0,
+                "measured_nanoseconds": 30000000000,
+                "lost_nanoseconds": 0,
+                "round_trip_times_nanoseconds": [
+                  11000000,
+                  16000000,
+                  14000000,
+                  12000000,
+                  10000000,
+                  15000000
+                ],
+                "failures": {
+                  "counts": null,
+                  "messages": null
+                },
+                "blocked": {
+                  "counts": null,
+                  "messages": null
+                },
+                "latest_address": "192.0.2.7",
+                "answers_from": {
+                  "192.0.2.7": 6
+                }
+              },
+              "routers": {},
+              "router_count": 0,
+              "destination_hop": 0
+            }
+          },
+          "link": null
+        }
+      ],
+      "pause": null,
+      "network": {
+        "ipv4": "IPv4 through en0",
+        "ipv6": ""
+      },
+      "knows_network": true,
+      "connected_network": {
+        "ipv4": "IPv4 through en0",
+        "ipv6": ""
+      }
+    },
+    "targets": [
+      {
+        "target_identifier": "Office",
+        "title": "Office",
+        "host": "office.example.com",
+        "probe_type": "ICMP",
+        "ip_version": null,
+        "interval_seconds": 5,
+        "route_interval_seconds": 25,
+        "settings": {
+          "packetsize": "56"
+        }
+      },
+      {
+        "target_identifier": "Site",
+        "title": "Site",
+        "host": "www.example.com",
+        "probe_type": "TCPPing",
+        "ip_version": null,
+        "interval_seconds": 5,
+        "route_interval_seconds": null,
+        "settings": {
+          "port": "443"
+        }
+      }
+    ],
+    "networks": [
+      {
+        "network": {
+          "ipv4": "IPv4 through en0",
+          "ipv6": ""
+        },
+        "details": {
+          "is_connected": true,
+          "interface_name": null,
+          "is_wifi": null,
+          "gateway_addresses": [
+            "192.168.1.1"
+          ],
+          "tunnel_interface_names": [],
+          "description": "IPv4 through en0"
+        }
+      }
+    ],
+    "routes": {
+      "by_target": {
+        "Office": {
+          "destination_hop_number": 2,
+          "hops": [
+            {
+              "hop_number": 1,
+              "addresses": [
+                "192.168.1.1"
+              ]
+            }
+          ],
+          "recorded_at": "2026-03-02T07:57:00Z",
+          "new_routers": null
+        }
+      },
+      "network": {
+        "ipv4": "IPv4 through en0",
+        "ipv6": ""
+      },
+      "network_since": "0001-01-01T00:00:00Z",
+      "since": {}
+    }
+  }
+}

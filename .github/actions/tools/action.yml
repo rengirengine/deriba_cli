@@ -1,0 +1,17 @@
+name: Go and .NET
+description: >-
+  Installs the tools that build Deriba. The workflow of deriba_macos uses this action too.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v7
+      with:
+        go-version: stable
+        cache-dependency-path: '**/go/go.sum'
+    - uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+    # The compiler of .NET for native executables uses the linker of clang.
+    - if: runner.os == 'Linux'
+      shell: sh
+      run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends clang zlib1g-dev

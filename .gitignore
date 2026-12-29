@@ -1,0 +1,11 @@
+/bin/
+/lib/
+/dist/
+/go/deriba
+/csharp/build/
+/csharp/**/bin/
+/csharp/**/obj/
+.toolchain/
+
+# macOS Finder metadata
+.DS_Store

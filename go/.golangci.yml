@@ -1,0 +1,48 @@
+version: "2"
+
+run:
+  # golangci-lint waits until another run has finished, for example one started by an editor. By default, it
+  # fails after five seconds.
+  allow-serial-runners: true
+
+linters:
+  default: none
+  enable:
+    - bodyclose
+    - errcheck
+    - errorlint
+    - gocyclo
+    - govet
+    - ineffassign
+    - modernize
+    - staticcheck
+    - unconvert
+    - unparam
+    - unused
+    - wastedassign
+  settings:
+    errcheck:
+      # The commands ignore errors of printing to the terminal.
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+    gocyclo:
+      min-complexity: 20
+  exclusions:
+    rules:
+      # An error of Close matters only after writing a file. Check it there, although errcheck does not report
+      # it.
+      - linters: [errcheck]
+        text: '\.Close` is not checked'
+      - linters: [errcheck, gocyclo]
+        path: _test\.go$
+      # These error texts begin with a proper name.
+      - linters: [staticcheck]
+        text: 'ST1005: error strings should not be capitalized'
+        source: '"(Anthropic|Claude|Deriba)\b'
+
+# By default, golangci-lint limits the number of reported issues.
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
