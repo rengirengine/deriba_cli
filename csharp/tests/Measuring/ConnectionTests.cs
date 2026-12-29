@@ -92,6 +92,25 @@ public sealed class ConnectionTests
         Assert.AreSequenceEqual(["network_changed", "wifi_channel_changed"], KindsOf(separateEvents));
     }
 
+    // The worker records a change a few seconds later. If a log file begins during this time, the first record of the
+    // file already contains the network, and the record with the time of the change follows.
+    [TestMethod]
+    public void A_file_that_begins_before_the_record_of_a_change_does_not_delay_the_change()
+    {
+        (Connection connection, _) = Put(new Connection(), NetworkRecord(MinuteStart(0), Home));
+
+        (connection, List<RecorderEvent> events) = Put(
+            connection, NetworkRecord(MinuteStart(10), Office), NetworkRecord(MinuteStart(10) - 2, Office));
+
+        Assert.AreSequenceEqual(["network_changed"], KindsOf(events));
+        Assert.AreEqual(MinuteStart(10) - 2, connection.NetworkSinceUnixSeconds);
+
+        // The first record of the next file repeats the unchanged network.
+        (connection, events) = Put(connection, NetworkRecord(MinuteStart(70), Office));
+        Assert.IsEmpty(events);
+        Assert.AreEqual(MinuteStart(10) - 2, connection.NetworkSinceUnixSeconds);
+    }
+
     // The clock was fast when the computer changed to the network of the office.
     [TestMethod]
     public void A_clock_that_was_set_back_does_not_hide_the_later_changes_of_the_link()

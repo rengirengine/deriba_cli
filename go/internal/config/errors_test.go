@@ -105,10 +105,11 @@ func TestOneMistakeCausesOneError(t *testing.T) {
 			`test.conf:3: step = "five" is not valid. Write a whole number of seconds from 1 to 1073741824`,
 			`test.conf:4: timeout = "five" is not valid. Write a number of seconds from 0.001 to 60`,
 		}},
-		{"alert with an invalid pattern", "*** Alerts ***\nto = a@b\n+ x\ntype = loss\npattern = banana\n*** Targets ***\nalerts = x, y\n", []string{
-			`test.conf:5: the pattern element "banana" is not valid. Write a condition such as >10%, a wildcard such as *12* for ` +
+		// The default program for e-mails does not exist on all systems, and its absence would cause a warning.
+		{"alert with an invalid pattern", "*** General ***\nsendmail = /bin/sh\n*** Alerts ***\nto = a@b\n+ x\ntype = loss\npattern = banana\n*** Targets ***\nalerts = x, y\n", []string{
+			`test.conf:7: the pattern element "banana" is not valid. Write a condition such as >10%, a wildcard such as *12* for ` +
 				`up to 12 minutes with any value, or ==S for the beginning of the measurements`,
-			`test.conf:7: the alert "y" is not defined in *** Alerts ***`,
+			`test.conf:9: the alert "y" is not defined in *** Alerts ***`,
 		}},
 	}
 	for _, c := range cases {

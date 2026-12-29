@@ -169,9 +169,11 @@ func (d *fakeDaemon) listen(t *testing.T) {
 			d.mutex.Unlock()
 			w.Write(fakeRecordedEvent(body, d.cannotWriteEvents))
 		case "POST /v1/stop":
+			// deribad also removes its socket when it stops. The response follows, because the client continues after it
+			// and must not reach this daemon again.
+			listener.Close()
 			w.WriteHeader(http.StatusAccepted)
 			w.Write([]byte(d.stopDocument))
-			go listener.Close() // deribad also removes its socket when it stops
 		default:
 			writeMissingEndpoint(w, endpoint)
 		}

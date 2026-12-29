@@ -40,12 +40,21 @@ internal sealed record Connection
     /// <summary>
     /// Applies the network of a record. Only networks with a route to the internet are compared, because computers
     /// often lose the network briefly and return to the same one. The first network does not cause an event.
+    ///
+    /// The first record of a file repeats the network with the time of the file. It can precede the record of the change,
+    /// which contains the earlier and exact time. This time then replaces the time of the file.
     /// </summary>
     public (Connection Connection, IReadOnlyList<RecorderEvent> Events) PutNetwork(NetworkRecord record)
     {
         if (record.Network == Network)
         {
-            return (this, []);
+            Connection unchanged = this with
+            {
+                NetworkSinceUnixSeconds = Math.Min(NetworkSinceUnixSeconds!.Value, (long)record.UnixSeconds),
+                NetworkChangedAtUnixSeconds = Earlier(NetworkChangedAtUnixSeconds, record.UnixSeconds),
+            };
+
+            return (unchanged, []);
         }
 
         Connection changed = this with
